@@ -13,6 +13,9 @@
   --accent-indigo-soft: #eef2ff;
   --accent-security: #0d9488;
   --accent-security-soft: rgba(13, 148, 136, 0.1);
+
+  --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
 }
 
 @theme inline {
@@ -50,6 +53,11 @@ body {
   overflow-x: clip;
 }
 
+::selection {
+  background-color: rgba(79, 70, 229, 0.16);
+  color: var(--text-primary);
+}
+
 :focus-visible {
   outline: 2px solid var(--accent-indigo);
   outline-offset: 2px;
@@ -62,4 +70,16 @@ body {
 .touch-target {
   min-height: 44px;
   min-width: 44px;
+}
+
+.swiss-cta {
+  transition:
+    background-color var(--dur-fast) var(--ease-swiss),
+    border-color var(--dur-fast) var(--ease-swiss),
+    color var(--dur-fast) var(--ease-swiss),
+    transform var(--dur-fast) var(--ease-swiss);
+}
+
+.swiss-cta:active {
+  transform: translateY(1px);
 }
