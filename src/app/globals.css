@@ -1,91 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  /* Official Minimalist Editorial Palette */
-  --ivory: #f7f2e9;
-  --ivory-surface: #efe8da;
-  --ivory-elevated: #fbf8f2;
-  --warm-ink: #1e1714;
-  --warm-ink-muted: #5c4f47;
-  --crimson: #8e1b2c;
-  --crimson-hover: #731422;
-  --camel: #c19a6b;
-  --camel-hairline: rgba(193, 154, 107, 0.42);
-  --ink-hairline: rgba(30, 23, 20, 0.14);
+  /* Next Editorial AI Starter — Crisp Swiss Technical Dev-Tool */
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-terminal: #121318;
+  --border-grid: #e4e4e7;
+  --text-primary: #09090b;
+  --text-muted: #52525b;
+  --accent-indigo: #4f46e5;
+  --accent-indigo-hover: #4338ca;
+  --accent-indigo-soft: #eef2ff;
+  --accent-security: #0d9488;
+  --accent-security-soft: rgba(13, 148, 136, 0.1);
 }
 
 @theme inline {
-  --color-background: var(--ivory);
-  --color-foreground: var(--warm-ink);
-  --color-ivory: var(--ivory);
-  --color-ivory-surface: var(--ivory-surface);
-  --color-ivory-elevated: var(--ivory-elevated);
-  --color-ink: var(--warm-ink);
-  --color-ink-muted: var(--warm-ink-muted);
-  --color-crimson: var(--crimson);
-  --color-crimson-hover: var(--crimson-hover);
-  --color-camel: var(--camel);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --color-chalk: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-terminal: var(--bg-terminal);
+  --color-grid: var(--border-grid);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-muted);
+  --color-indigo: var(--accent-indigo);
+  --color-indigo-hover: var(--accent-indigo-hover);
+  --color-indigo-soft: var(--accent-indigo-soft);
+  --color-security: var(--accent-security);
+  --color-security-soft: var(--accent-security-soft);
 
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
-  background-color: var(--ivory);
-  color: var(--warm-ink);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: var(--ivory);
-  color: var(--warm-ink);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(#d4d4d8 0.85px, transparent 0.85px);
+  background-size: 20px 20px;
+  color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: clip;
 }
 
-::selection {
-  background-color: rgba(142, 27, 44, 0.16);
-  color: var(--warm-ink);
-}
-
 :focus-visible {
-  outline: 2px solid var(--crimson);
+  outline: 2px solid var(--accent-indigo);
   outline-offset: 2px;
 }
 
-/* Editorial hairlines and typographic rhythm */
-.editorial-rule {
-  border-color: var(--camel-hairline);
+.swiss-border {
+  border-color: var(--border-grid);
 }
 
-.editorial-ink-rule {
-  border-color: var(--ink-hairline);
-}
-
-.editorial-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--crimson);
-}
-
-/* Minimum 44x44px mobile touch targets helper */
 .touch-target {
   min-height: 44px;
   min-width: 44px;
-}
-
-/* Print-friendly dossier output */
-@media print {
-  body {
-    background: #ffffff;
-    color: #000000;
-  }
-  .no-print {
-    display: none !important;
-  }
 }

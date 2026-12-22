@@ -1,18 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import {
-  JetBrains_Mono,
-  Newsreader,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import "./globals.css";
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -27,13 +16,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next Editorial AI Starter",
+  title: "Next Editorial AI Starter — Swiss Production Boilerplate",
   description:
-    "Production-hardened Next.js 16 + Supabase SSR + Editorial UI + AI SDK v7 boilerplate.",
+    "Crisp Swiss Dev-Tool boilerplate: Next.js 16, Supabase SSR proxy, CSP/HSTS, SSRF Guard, Rate Limiter, GSAP + Lenis, and Vitest CI.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F2E9",
+  themeColor: "#FAFAFA",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,9 +35,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${jakarta.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${jakarta.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-ivory text-ink font-sans antialiased">
+      <body className="min-h-full flex flex-col bg-chalk text-ink font-sans antialiased">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
