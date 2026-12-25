@@ -85,11 +85,7 @@ export function StarterHomeClient() {
     <div className="min-h-screen text-ink">
       <header className="sticky top-0 z-20 border-b swiss-border bg-surface/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span
-              className="h-2.5 w-2.5 shrink-0 rounded-full bg-security"
-              aria-hidden="true"
-            />
+          <div className="flex min-w-0 items-center">
             <span className="truncate font-mono text-xs font-semibold tracking-tight text-ink sm:text-sm">
               {t("brand")}
             </span>
