@@ -282,7 +282,7 @@ export function StarterHomeClient() {
           </aside>
         </section>
 
-        {/* Core Modules */}
+        {/* Core Modules — Visual Security Gates + 3 Pre-Wired Safety Layers */}
         <section id="modules" aria-label="Core starter modules" className="mt-14">
           <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
             {t("modSectionTitle")}
@@ -291,26 +291,45 @@ export function StarterHomeClient() {
             {t("modSectionBody")}
           </p>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-3">
-            {modules.map((item) => (
-              <article
-                key={item.title}
-                className="flex flex-col justify-between rounded-lg border swiss-border bg-surface p-6 transition-colors hover:border-indigo/45"
-              >
-                <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-security-soft px-2.5 py-1 font-mono text-[11px] font-medium text-security">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{item.badge}</span>
-                  </span>
-                  <h3 className="mt-4 text-base font-semibold tracking-tight text-ink">
-                    {item.title}
-                  </h3>
+          <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-12">
+            <figure className="flex min-w-0 flex-col overflow-hidden rounded-xl border swiss-border bg-surface lg:col-span-5">
+              <div className="relative aspect-[16/10] w-full flex-1 overflow-hidden bg-chalk lg:aspect-auto lg:min-h-[260px]">
+                <Image
+                  src="/images/starter-security-art.jpg"
+                  alt="Three sequential frosted optical glass security gates with electric indigo and security teal locking pins"
+                  width={1408}
+                  height={792}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <figcaption className="flex items-center justify-between gap-2 border-t swiss-border bg-surface px-4 py-2.5 font-mono text-[11px] text-ink-muted">
+                <span>SSRF · Rate Limit · CSP Proxy</span>
+                <span className="text-security">Defense-in-depth</span>
+              </figcaption>
+            </figure>
+
+            <div className="grid min-w-0 gap-4 lg:col-span-7">
+              {modules.map((item) => (
+                <article
+                  key={item.title}
+                  className="flex min-w-0 flex-col justify-between rounded-lg border swiss-border bg-surface p-5 transition-colors hover:border-indigo/45"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-base font-semibold tracking-tight text-ink">
+                      {item.title}
+                    </h3>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-security-soft px-2.5 py-1 font-mono text-[11px] font-medium text-security">
+                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{item.badge}</span>
+                    </span>
+                  </div>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                     {item.body}
                   </p>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
