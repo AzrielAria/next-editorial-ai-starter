@@ -4,12 +4,14 @@ import {
   Activity,
   ArrowUpRight,
   Check,
+  CheckCircle2,
   Copy,
   FolderTree,
   ShieldCheck,
   Terminal,
   Zap,
 } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { LanguageToggle } from "@/components/common/language-toggle";
 import { useT } from "@/lib/copy";
@@ -82,7 +84,7 @@ export function StarterHomeClient() {
   return (
     <div className="min-h-screen text-ink">
       <header className="sticky top-0 z-20 border-b swiss-border bg-surface/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <div className="flex min-w-0 items-center gap-2.5">
             <span
               className="h-2.5 w-2.5 shrink-0 rounded-full bg-security"
@@ -120,103 +122,164 @@ export function StarterHomeClient() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-12 sm:px-8 sm:py-16">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-indigo-soft px-3 py-1 font-mono text-xs font-medium text-indigo">
-          <Zap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>{t("badgeTop")}</span>
-        </div>
-
-        <h1 className="max-w-3xl text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl">
-          {t("heroTitleA")}{" "}
-          <span className="text-indigo">{t("heroTitleAccent")}</span>
-          {t("heroTitleB")}
-        </h1>
-
-        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-          {t("heroBody")}
-        </p>
-
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href="#modules"
-            className="swiss-cta touch-target inline-flex items-center gap-2 rounded-md bg-indigo px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-hover"
-          >
-            <span>{t("ctaPrimary")}</span>
-          </a>
-          <button
-            type="button"
-            onClick={handleHealthCheck}
-            disabled={checking}
-            className="swiss-cta touch-target inline-flex items-center gap-2 rounded-md border swiss-border bg-surface px-4 py-2.5 font-mono text-xs font-medium text-ink hover:border-indigo hover:text-indigo disabled:opacity-60"
-          >
-            <Activity className="h-3.5 w-3.5 text-security" aria-hidden="true" />
-            <span>{checking ? t("ctaHealthBusy") : t("ctaHealth")}</span>
-          </button>
-        </div>
-
-        {/* Live Health Probe Output */}
-        {healthResult ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className="mt-5 overflow-hidden rounded-lg border swiss-border bg-surface"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b swiss-border px-4 py-2 font-mono text-xs">
-              <span
-                className={
-                  healthResult.ok
-                    ? "font-medium text-security"
-                    : "font-medium text-red-600"
-                }
-              >
-                {healthResult.ok ? t("healthOk") : t("healthFail")} · HTTP{" "}
-                {healthResult.status}
-              </span>
-              <span className="text-ink-muted">{healthResult.ms} ms</span>
+      <main className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
+        {/* Mobbin 2-Column Swiss Industrial Hero */}
+        <section className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-indigo-soft px-3 py-1 font-mono text-xs font-medium text-indigo">
+              <Zap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t("badgeTop")}</span>
             </div>
-            <pre className="overflow-x-auto bg-terminal p-4 font-mono text-xs text-zinc-200">
-              <code>{healthResult.payload}</code>
-            </pre>
-          </div>
-        ) : null}
 
-        {/* Copyable CLI Terminal */}
-        <section
-          aria-label="Quick start terminal commands"
-          className="mt-8 overflow-hidden rounded-lg border border-zinc-800 bg-terminal text-zinc-100"
-        >
-          <div className="flex items-center justify-between gap-2 border-b border-zinc-800 px-4 py-2 font-mono text-xs text-zinc-400">
-            <span className="inline-flex items-center gap-2">
-              <Terminal className="h-3.5 w-3.5 text-security" aria-hidden="true" />
-              <span>{t("terminalLabel")}</span>
-            </span>
-            <div className="flex items-center gap-2">
-              <span className="hidden rounded bg-security-soft px-2 py-0.5 text-[11px] text-security sm:inline-flex">
-                200 OK
-              </span>
+            <h1 className="text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl">
+              {t("heroTitleA")}{" "}
+              <span className="text-indigo">{t("heroTitleAccent")}</span>
+              {t("heroTitleB")}
+            </h1>
+
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+              {t("heroBody")}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#modules"
+                className="swiss-cta touch-target inline-flex items-center gap-2 rounded-md bg-indigo px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-hover"
+              >
+                <span>{t("ctaPrimary")}</span>
+              </a>
               <button
                 type="button"
-                onClick={handleCopy}
-                aria-label="Copy quick start commands"
-                className="swiss-cta touch-target inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-3 text-[11px] text-zinc-200 hover:border-security hover:text-white"
+                onClick={handleHealthCheck}
+                disabled={checking}
+                className="swiss-cta touch-target inline-flex items-center gap-2 rounded-md border swiss-border bg-surface px-4 py-2.5 font-mono text-xs font-medium text-ink hover:border-indigo hover:text-indigo disabled:opacity-60"
               >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-security" aria-hidden="true" />
-                    <span>{t("copiedBtn")}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{t("copyBtn")}</span>
-                  </>
-                )}
+                <Activity className="h-3.5 w-3.5 text-security" aria-hidden="true" />
+                <span>{checking ? t("ctaHealthBusy") : t("ctaHealth")}</span>
               </button>
             </div>
           </div>
-          <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed sm:text-sm">
-            <code>{INSTALL_CMD}</code>
-          </pre>
+
+          {/* Bespoke Swiss Industrial Modular Blocks Visual */}
+          <figure className="min-w-0 overflow-hidden rounded-xl border swiss-border bg-surface shadow-xs lg:col-span-6">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-chalk">
+              <Image
+                src="/images/starter-editorial-art.jpg"
+                alt="Isometric Swiss modular white ceramic blocks connected with electric indigo and security teal joints"
+                width={1408}
+                height={792}
+                priority
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="flex items-center justify-between gap-2 border-t swiss-border bg-surface px-4 py-2.5 font-mono text-[11px] text-ink-muted">
+              <span className="font-medium text-ink">{t("heroArtCaption")}</span>
+              <span className="rounded bg-security-soft px-2 py-0.5 text-security">
+                MIT
+              </span>
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* Mobbin Asymmetric Bento: Quick Start CLI + Production Readiness Checklist */}
+        <section
+          aria-label="Quick start and readiness"
+          className="mt-12 grid gap-6 lg:grid-cols-12"
+        >
+          <div className="min-w-0 space-y-4 lg:col-span-7">
+            <div className="overflow-hidden rounded-lg border border-zinc-800 bg-terminal text-zinc-100">
+              <div className="flex items-center justify-between gap-2 border-b border-zinc-800 px-4 py-2 font-mono text-xs text-zinc-400">
+                <span className="inline-flex items-center gap-2">
+                  <Terminal className="h-3.5 w-3.5 text-security" aria-hidden="true" />
+                  <span>{t("terminalLabel")}</span>
+                </span>
+                <div className="flex items-center gap-2">
+                  <span className="hidden rounded bg-security-soft px-2 py-0.5 text-[11px] text-security sm:inline-flex">
+                    200 OK
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    aria-label="Copy quick start commands"
+                    className="swiss-cta touch-target inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-3 text-[11px] text-zinc-200 hover:border-security hover:text-white"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-security" aria-hidden="true" />
+                        <span>{t("copiedBtn")}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{t("copyBtn")}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+              <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed sm:text-sm">
+                <code>{INSTALL_CMD}</code>
+              </pre>
+            </div>
+
+            {healthResult ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="overflow-hidden rounded-lg border swiss-border bg-surface"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b swiss-border px-4 py-2 font-mono text-xs">
+                  <span
+                    className={
+                      healthResult.ok
+                        ? "font-medium text-security"
+                        : "font-medium text-red-600"
+                    }
+                  >
+                    {healthResult.ok ? t("healthOk") : t("healthFail")} · HTTP{" "}
+                    {healthResult.status}
+                  </span>
+                  <span className="text-ink-muted">{healthResult.ms} ms</span>
+                </div>
+                <pre className="overflow-x-auto bg-terminal p-4 font-mono text-xs text-zinc-200">
+                  <code>{healthResult.payload}</code>
+                </pre>
+              </div>
+            ) : null}
+          </div>
+
+          <aside className="flex min-w-0 flex-col justify-between rounded-lg border swiss-border bg-surface p-6 lg:col-span-5">
+            <div>
+              <h2 className="text-base font-semibold tracking-tight text-ink">
+                {t("readinessTitle")}
+              </h2>
+              <p className="mt-1 text-xs text-ink-muted">{t("readinessSub")}</p>
+              <ul className="mt-4 space-y-2.5 text-xs text-ink">
+                {[t("ready1"), t("ready2"), t("ready3"), t("ready4")].map(
+                  (item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-security"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  )
+                )}
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleHealthCheck}
+              disabled={checking}
+              className="swiss-cta touch-target mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md border swiss-border bg-chalk px-4 py-2.5 font-mono text-xs font-medium text-ink hover:border-indigo hover:text-indigo disabled:opacity-60"
+            >
+              <Activity className="h-3.5 w-3.5 text-security" aria-hidden="true" />
+              <span>{checking ? t("ctaHealthBusy") : t("readinessCta")}</span>
+            </button>
+          </aside>
         </section>
 
         {/* Core Modules */}
@@ -282,7 +345,7 @@ export function StarterHomeClient() {
       </main>
 
       <footer className="mt-12 border-t swiss-border bg-surface">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-ink-muted sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-ink-muted sm:px-8">
           <span>{t("footerNote")}</span>
           <a
             href="https://github.com/AzrielAria/next-editorial-ai-starter"

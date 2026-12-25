@@ -41,6 +41,14 @@ const en = {
     "Transport routes, validators, domain logic, and UI states live in clear boundaries so unit tests run fast without booting the server.",
   footerNote: "MIT License · Extracted from the KRONIK & LedgerGuard builds.",
   footerGithub: "GitHub Repository",
+  heroArtCaption: "Modular Architecture · Security & Tests Pre-Wired",
+  readinessTitle: "Production readiness checklist",
+  readinessSub: "Included out of the box on first clone.",
+  ready1: "CSP, HSTS, X-Frame-Options: DENY & nosniff headers",
+  ready2: "DNS + private IPv4/IPv6 SSRF guard with unit tests",
+  ready3: "Next.js 16 proxy.ts with HttpOnly Supabase SSR cookies",
+  ready4: "GitHub Actions CI (typecheck, lint, Vitest 5, build)",
+  readinessCta: "Run live health check",
 } as const;
 
 type CopyShape = { [K in keyof typeof en]: string };
@@ -84,6 +92,14 @@ const id: CopyShape = {
     "Route API, validator, logika domain, dan komponen UI dipisahkan tegas agar unit test berjalan cepat tanpa perlu menyalakan server.",
   footerNote: "Lisensi MIT · Diekstrak dari proyek KRONIK & LedgerGuard.",
   footerGithub: "Repositori GitHub",
+  heroArtCaption: "Arsitektur Modular · Keamanan & Tes Siap Pakai",
+  readinessTitle: "Daftar siap produksi",
+  readinessSub: "Sudah terpasang sejak pertama kali clone.",
+  ready1: "Header CSP, HSTS, X-Frame-Options: DENY & nosniff",
+  ready2: "SSRF guard DNS + IPv4/IPv6 privat lengkap dengan unit test",
+  ready3: "Next.js 16 proxy.ts dengan cookie Supabase SSR HttpOnly",
+  ready4: "GitHub Actions CI (typecheck, lint, Vitest 5, build)",
+  readinessCta: "Jalankan cek health live",
 };
 
 export const copy = { en, id } as const;
